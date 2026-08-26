@@ -152,7 +152,7 @@ Public Class Main
                 AddHandler QcomWorkerFlash.DoWork, AddressOf ReadInfoDevice
                 AddHandler QcomWorkerFlash.RunWorkerCompleted, AddressOf AllIsDone
                 QcomWorkerFlash.RunWorkerAsync()
-                QcomWorkerFlash.Dispose()
+                
 
             End If
         End If
@@ -221,7 +221,7 @@ Public Class Main
                         AddHandler QcomWorkerFlash.DoWork, AddressOf XmlRead
                         AddHandler QcomWorkerFlash.RunWorkerCompleted, AddressOf AllIsDone
                         QcomWorkerFlash.RunWorkerAsync()
-                        QcomWorkerFlash.Dispose()
+                        
 
                     End If
                 End If
@@ -261,9 +261,9 @@ Public Class Main
                     If numPartSect < 1 Then
                         numPartSect = ReadWriteEraseSize(numPartSect, label)
                     End If
+                        Dim num As Double = Convert.ToDouble(numPartSect) * Convert.ToDouble(SectSize) / 1024
 
-                    Dim num As Double = Convert.ToDouble(numPartSect) / 2
-                    RichLogs("Reading ", Color.White, True, False)
+                        RichLogs("Reading ", Color.White, True, False)
                     RichLogs(label & " " & GetFileCalculator(num) & " :   ", Color.DeepSkyBlue, True, False)
 
 
@@ -351,7 +351,7 @@ Public Class Main
                     AddHandler QcomWorkerFlash.DoWork, AddressOf XmlWrite
                     AddHandler QcomWorkerFlash.RunWorkerCompleted, AddressOf AllIsDone
                     QcomWorkerFlash.RunWorkerAsync()
-                    QcomWorkerFlash.Dispose()
+                    
 
                 End If
             End If
@@ -388,7 +388,7 @@ Public Class Main
                                 numPartSect = ReadWriteEraseSize(numPartSect, label)
                             End If
 
-                            Dim num As Double = Convert.ToDouble(numPartSect) / 2
+                            Dim num As Double = Convert.ToDouble(numPartSect) * Convert.ToDouble(SectorSize) / 1024
 
                             RichLogs("Writing ", Color.White, True, False)
 
@@ -501,7 +501,7 @@ Public Class Main
                     AddHandler QcomWorkerFlash.DoWork, AddressOf XmlErase
                     AddHandler QcomWorkerFlash.RunWorkerCompleted, AddressOf AllIsDone
                     QcomWorkerFlash.RunWorkerAsync()
-                    QcomWorkerFlash.Dispose()
+                    
 
                 End If
             End If
@@ -534,9 +534,9 @@ Public Class Main
                         numPartSect = ReadWriteEraseSize(numPartSect, label)
                     End If
 
-                    Dim num As Double = Convert.ToDouble(numPartSect) / 2
+                        Dim num As Double = Convert.ToDouble(numPartSect) * Convert.ToDouble(SectorSize) / 1024
 
-                    RichLogs("Erasing ", Color.White, True, False)
+                        RichLogs("Erasing ", Color.White, True, False)
 
                     RichLogs(label & " " & GetFileCalculator(num) & " :   ", Color.DeepSkyBlue, True, False)
 
@@ -811,7 +811,7 @@ Public Class Main
                 .StartInfo = New ProcessStartInfo() With
                 {
                     .WindowStyle = ProcessWindowStyle.Hidden,
-                    .Verb = "runas",
+                    
                     .FileName = "cmd.exe",
                     .Arguments = String.Concat("/c emmcdl.exe ", cmd),
                     .RedirectStandardOutput = True,
@@ -860,22 +860,22 @@ Public Class Main
                     End If
                     If (str1.Contains("MSM_HW_ID:")) Then
                         Logs(String.Concat("  MSM_HW_ID : ", CheckMSM(str1)), Color.FromArgb(224, 224, 224), str1.Replace("MSM_HW_ID:", ""), Color.FromArgb(30, 136, 229))
-                        MSM_HW_ID = str1.Replace("MSM_HW_ID:", "").Substring(3)
+                        MSM_HW_ID = If(str1.Replace("MSM_HW_ID:", "").Length > 3, str1.Replace("MSM_HW_ID:", "").Substring(3), "")
 
                     End If
                     If (str1.Contains("OEM_PK_HASH:")) Then
                         textBox1.Text = str1
                         textBox1.Text = textBox1.Text.Replace("OEM_PK_HASH:", "")
-                        Dim str2 As String = textBox1.Text.Substring(17)
-                        Dim str3 As String = textBox1.Text.Substring(0, 50)
+                        Dim str2 As String = If(textBox1.Text.Length > 17, textBox1.Text.Substring(17), "")
+                        Dim str3 As String = If(textBox1.Text.Length > 50, textBox1.Text.Substring(0, 50), textBox1.Text)
                         textBox1.Text = str2
                         Delay(1)
                         RichLogs("  PK_HASH[0] : ", Color.FromArgb(224, 224, 224), True, False)
                         RichLogs(textBox1.Text, Color.Orange, False, True)
-                        textBox1.Text = str3.Substring(3)
+                        textBox1.Text = If(str3.Length > 3, str3.Substring(3), "")
                         RichLogs("  PK_HASH[1] : ", Color.FromArgb(224, 224, 224), True, False)
                         RichLogs(textBox1.Text, Color.Orange, False, False)
-                        OEM_PK_HASH = textBox1.Text.Substring(0, 16)
+                        OEM_PK_HASH = If(textBox1.Text.Length > 16, textBox1.Text.Substring(0, 16), textBox1.Text)
                     End If
                     If (str1.Contains("SBL SW Version:")) Then
                         Delay(0.6)
@@ -1066,7 +1066,7 @@ Public Class Main
             .CreateNoWindow = True,
             .WindowStyle = ProcessWindowStyle.Hidden,
             .UseShellExecute = False,
-            .Verb = "runas",
+            
             .WorkingDirectory = foldersave,
             .RedirectStandardError = True,
             .RedirectStandardOutput = True
@@ -1184,7 +1184,7 @@ Public Class Main
             .CreateNoWindow = True,
             .WindowStyle = ProcessWindowStyle.Hidden,
             .UseShellExecute = False,
-            .Verb = "runas",
+            
             .WorkingDirectory = foldersave,
             .RedirectStandardError = True,
             .RedirectStandardOutput = True
@@ -1244,7 +1244,7 @@ Public Class Main
             .CreateNoWindow = True,
             .WindowStyle = ProcessWindowStyle.Hidden,
             .UseShellExecute = False,
-            .Verb = "runas",
+            
             .WorkingDirectory = foldersave,
             .RedirectStandardError = True,
             .RedirectStandardOutput = True

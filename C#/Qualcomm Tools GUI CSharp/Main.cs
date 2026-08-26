@@ -213,7 +213,7 @@ namespace Qualcomm_Tools_GUI
                     QcomWorkerFlash.DoWork += ReadInfoDevice;
                     QcomWorkerFlash.RunWorkerCompleted += AllIsDone;
                     QcomWorkerFlash.RunWorkerAsync();
-                    QcomWorkerFlash.Dispose();
+                    
 
                 }
             }
@@ -284,7 +284,7 @@ namespace Qualcomm_Tools_GUI
                             QcomWorkerFlash.DoWork += XmlRead;
                             QcomWorkerFlash.RunWorkerCompleted += AllIsDone;
                             QcomWorkerFlash.RunWorkerAsync();
-                            QcomWorkerFlash.Dispose();
+                            
 
                         }
                     }
@@ -331,7 +331,7 @@ namespace Qualcomm_Tools_GUI
                             numPartSect = ReadWriteEraseSize(numPartSect, label);
                         }
 
-                        double num = Convert.ToDouble(numPartSect) / 2d;
+                        double num = Convert.ToDouble(numPartSect) * Convert.ToDouble(SectSize) / 1024d;
                         RichLogs("Reading ", Color.White, true, false);
                         RichLogs(label + " " + GetFileCalculator(num) + " :   ", Color.DeepSkyBlue, true, false);
 
@@ -430,7 +430,7 @@ namespace Qualcomm_Tools_GUI
                         QcomWorkerFlash.DoWork += XmlWrite;
                         QcomWorkerFlash.RunWorkerCompleted += AllIsDone;
                         QcomWorkerFlash.RunWorkerAsync();
-                        QcomWorkerFlash.Dispose();
+                        
 
                     }
                 }
@@ -474,7 +474,7 @@ namespace Qualcomm_Tools_GUI
                                 numPartSect = ReadWriteEraseSize(numPartSect, label);
                             }
 
-                            double num = Convert.ToDouble(numPartSect) / 2d;
+                            double num = Convert.ToDouble(numPartSect) * Convert.ToDouble(SectorSize) / 1024d;
 
                             RichLogs("Writing ", Color.White, true, false);
 
@@ -602,7 +602,7 @@ namespace Qualcomm_Tools_GUI
                         QcomWorkerFlash.DoWork += XmlErase;
                         QcomWorkerFlash.RunWorkerCompleted += AllIsDone;
                         QcomWorkerFlash.RunWorkerAsync();
-                        QcomWorkerFlash.Dispose();
+                        
 
                     }
                 }
@@ -640,7 +640,7 @@ namespace Qualcomm_Tools_GUI
                             numPartSect = ReadWriteEraseSize(numPartSect, label);
                         }
 
-                        double num = Convert.ToDouble(numPartSect) / 2d;
+                        double num = Convert.ToDouble(numPartSect) * Convert.ToDouble(SectorSize) / 1024d;
 
                         RichLogs("Erasing ", Color.White, true, false);
 
@@ -982,7 +982,7 @@ namespace Qualcomm_Tools_GUI
                     StartInfo = new ProcessStartInfo()
                     {
                         WindowStyle = ProcessWindowStyle.Hidden,
-                        Verb = "runas",
+                        
                         FileName = "cmd.exe",
                         Arguments = string.Concat("/c emmcdl.exe ", cmd),
                         RedirectStandardOutput = true,
@@ -1041,23 +1041,23 @@ namespace Qualcomm_Tools_GUI
                         if (str1.Contains("MSM_HW_ID:"))
                         {
                             Logs(string.Concat("  MSM_HW_ID : ", CheckMSM(str1)), Color.FromArgb(224, 224, 224), str1.Replace("MSM_HW_ID:", ""), Color.FromArgb(30, 136, 229));
-                            MSM_HW_ID = str1.Replace("MSM_HW_ID:", "").Substring(3);
+                            MSM_HW_ID = str1.Replace("MSM_HW_ID:", "").Length > 3 ? str1.Replace("MSM_HW_ID:", "").Substring(3) : "";
 
                         }
                         if (str1.Contains("OEM_PK_HASH:"))
                         {
                             textBox1.Text = str1;
                             textBox1.Text = textBox1.Text.Replace("OEM_PK_HASH:", "");
-                            string str2 = textBox1.Text.Substring(17);
-                            string str3 = textBox1.Text.Substring(0, 50);
+                            string str2 = textBox1.Text.Length > 17 ? textBox1.Text.Substring(17) : "";
+                            string str3 = textBox1.Text.Length > 50 ? textBox1.Text.Substring(0, 50) : textBox1.Text;
                             textBox1.Text = str2;
                             Delay(1d);
                             RichLogs("  PK_HASH[0] : ", Color.FromArgb(224, 224, 224), true, false);
                             RichLogs(textBox1.Text, Color.Orange, false, true);
-                            textBox1.Text = str3.Substring(3);
+                            textBox1.Text = str3.Length > 3 ? str3.Substring(3) : "";
                             RichLogs("  PK_HASH[1] : ", Color.FromArgb(224, 224, 224), true, false);
                             RichLogs(textBox1.Text, Color.Orange, false, false);
-                            OEM_PK_HASH = textBox1.Text.Substring(0, 16);
+                            OEM_PK_HASH = textBox1.Text.Length > 16 ? textBox1.Text.Substring(0, 16) : textBox1.Text;
                         }
                         if (str1.Contains("SBL SW Version:"))
                         {
@@ -1285,7 +1285,7 @@ namespace Qualcomm_Tools_GUI
                 CreateNoWindow = true,
                 WindowStyle = ProcessWindowStyle.Hidden,
                 UseShellExecute = false,
-                Verb = "runas",
+                
                 WorkingDirectory = foldersave,
                 RedirectStandardError = true,
                 RedirectStandardOutput = true
@@ -1421,7 +1421,7 @@ namespace Qualcomm_Tools_GUI
                 CreateNoWindow = true,
                 WindowStyle = ProcessWindowStyle.Hidden,
                 UseShellExecute = false,
-                Verb = "runas",
+                
                 WorkingDirectory = foldersave,
                 RedirectStandardError = true,
                 RedirectStandardOutput = true
@@ -1486,7 +1486,7 @@ namespace Qualcomm_Tools_GUI
                 CreateNoWindow = true,
                 WindowStyle = ProcessWindowStyle.Hidden,
                 UseShellExecute = false,
-                Verb = "runas",
+                
                 WorkingDirectory = foldersave,
                 RedirectStandardError = true,
                 RedirectStandardOutput = true
